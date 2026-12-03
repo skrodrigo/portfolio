@@ -3,7 +3,7 @@
 import { useCallback, useRef, type ComponentProps } from "react"
 import { differenceInMonths, parse } from "date-fns"
 import ReactMarkdown from "react-markdown"
-import { IconBriefcase, IconInfinity } from "@tabler/icons-react"
+import { IconBriefcase, IconInfinity } from "@/components/ui/material-icons"
 
 import { cn } from "@/lib/utils"
 import {

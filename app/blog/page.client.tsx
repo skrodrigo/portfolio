@@ -1,7 +1,7 @@
 'use client'
 
 import { Card, CardContent } from '@/components/ui/card'
-import { IconArrowBackUp } from '@tabler/icons-react'
+import { IconArrowBackUp } from '@/components/ui/material-icons'
 import Link from 'next/link'
 import { useI18n } from '../components/language-provider'
 import ShinyCard from '../components/shiny-card'

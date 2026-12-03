@@ -15,4 +15,7 @@ export interface Project {
   technologies: string[]
   colorBadge: string
   downloadLink?: string | null
+  appStoreUrl?: string | null
+  playStoreUrl?: string | null
+  androidTestersUrl?: string | null
 }

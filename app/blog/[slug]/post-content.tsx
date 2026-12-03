@@ -5,7 +5,7 @@ import { ScrollProgress } from '@/components/motion-primitives/scroll-progress'
 import { Card, CardContent } from '@/components/ui/card'
 import type { PostData } from '@/lib/posts'
 import { code } from '@streamdown/code'
-import { IconArrowBackUp, IconCalendar, IconUser } from '@tabler/icons-react'
+import { IconArrowBackUp, IconCalendar, IconUser } from '@/components/ui/material-icons'
 import Link from 'next/link'
 import { Streamdown } from 'streamdown'
 import { useI18n } from '../../components/language-provider'
@@ -82,6 +82,10 @@ export default function PostContent({ post }: PostContentProps) {
                     {title}
                   </h1>
                 </header>
+
+                <div className="mb-10 2xl:hidden" aria-label="Neste artigo">
+                  <BlogLineNav key={`inline-${locale}`} />
+                </div>
 
                 <article data-blog-content>
                   <Streamdown

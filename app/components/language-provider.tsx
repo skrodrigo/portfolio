@@ -52,13 +52,16 @@ type Dictionary = {
     github: string
     figma: string
     download: string
+    appStore: string
+    playStore: string
+    androidTesters: string
   }
 }
 
 const dictionaries: Record<Locale, Dictionary> = {
   'en': {
     home: {
-      role: 'Developer',
+      role: 'Software Engineer',
       summary: 'Summary',
       skills: 'Skills',
       certifications: 'Certifications',
@@ -69,10 +72,10 @@ const dictionaries: Record<Locale, Dictionary> = {
       blog: 'Blog',
     },
     summary: {
-      text: 'Full-Stack Developer with a Front-End focus, 2+ years of experience, and enthusiastic about building modern, scalable SaaS products.',
+      text: 'Software Engineer experienced in web and mobile application development across the full digital product lifecycle. Skilled in React, Next.js, TypeScript, Swift, Kotlin, and Node.js, as well as SaaS architecture, payment integrations, cloud infrastructure, and publishing apps to major stores. Specialized in AI-Assisted Development, agent orchestration, and software engineering workflow automation.',
     },
     skills: {
-      text: 'Next.js | React.js | TypeScript | Node.js | AWS | Git | Scrum | Kanban | Docker | AI/ML | REST APIs | PostgreSQL | CI/CD | Grafana | Redux / Zustand | React Query / TanStack Query | Jest / Vitest | Python | Django | Express.js | NestJS | Go',
+      text: 'React | Next.js | TypeScript | JavaScript | Astro | Tailwind CSS | Swift | Kotlin | Native iOS & Android | StoreKit | Google Play Billing | Node.js | Python | Django | Go | REST APIs | PostgreSQL | Prisma | AI-Assisted Development | LLMs | LangChain | Amazon Bedrock | Prompt Engineering | AI Agents | Multi-Agent Systems | MCPs | Skills | OpenBot | AWS | Docker | CI/CD | Git | AWS Lambda | API Gateway | Amazon S3 | EC2 | Vitest | Grafana | Prometheus | PostHog | Clean Architecture | DDD | Microservices | Design Patterns | SOLID | Scrum | Kanban',
     },
     certifications: {
       awsTitle: 'AWS Certified Cloud Practitioner',
@@ -87,16 +90,16 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     experience: {
       now: 'Now',
-      sintesyTitle: 'Front-End Developer - Sintesy',
+      sintesyTitle: 'Full-Stack Developer - Sintesy',
       sintesyDescription:
-        'Advanced use of AI agents (Windsurf, Cursor).\n\nAdvanced prompt engineering techniques and intensive AI-assisted code generation.\n\nOrchestration of agents and multi-agent workflows (Roles, Skills, Plan Mode, MCP).\n\nBuilding optimized landing pages with Astro and React.\n\nBuilding a blog with Astro to index more pages.\n\nLanding page internationalization with i18n, supporting multiple languages.\n\nEnd-to-end development of the platform using Next.js 16 (App Router), TanStack Query, Nuqs, React, Tailwind CSS, Context API, Zod, and React Hook Form.\n\nUsing modern frontend rendering strategies: SSG and SSR.\n\nImplementing embedded Stripe checkout.\n\nBackend + frontend API integrations (e.g. Meta Ads conversions).\n\nDesigning screens in Figma following usability heuristics and a Design System.\n\nImplementing CI/CD pipelines and deploying to AWS.\n\nImplementing frontend observability with Grafana and Prometheus.',
-      compassTitle: 'AI & ML with AWS Intern - Compass UOL',
+        'Development and evolution of SaaS applications for web and mobile devices.\n\nModeling and implementation of scalable architectures applying Clean Architecture and Domain-Driven Design (DDD) principles.\n\nNative iOS app development using Swift.\n\nNative Android app development using Kotlin.\n\nMobile app development integrated with backend services and REST APIs.\n\nImplementation of payment and recurring subscription systems using Stripe, Apple StoreKit, and Google Play Billing.\n\nPublishing and managing apps on the App Store and Google Play via App Store Connect and Google Play Console.\n\nWeb interface development with Next.js, React, TypeScript, and Tailwind CSS.\n\nBuilding landing pages and content platforms with Astro focused on performance and SEO.\n\nImplementing SSR and SSG rendering strategies.\n\nOrchestrating AI agents and bots using OpenBot, MCPs, Skills, and Rules.\n\nApplying AI-Assisted Development across implementation, testing, and maintenance workflows.\n\nProduct analytics integration with PostHog, plus monitoring and observability with Grafana and Prometheus.\n\nCI/CD pipeline implementation and deployment on AWS infrastructure.',
+      compassTitle: 'AI & ML Intern - Compass UOL',
       compassDescription:
-        'End-to-end development of intelligent chatbots, working across frontend and backend.\n\nUsing Python and Node.js, with libraries like LangChain to build conversational flows.\n\nIntegrating with AWS Bedrock language models.\n\nOrchestrating dynamic prompts with AWS Lambda and API Gateway.\n\nUsing S3 for storage.\n\nManaging EC2, setting up containerized environments with Docker and Node.js.\n\nImplementing monitoring and real-time observability with CloudWatch Logs.\n\nParticipating in agile sprints with Scrum and Kanban (daily meetings, refinements, and deliveries).',
+        'Development of generative AI solutions, including intelligent chatbots with full frontend and backend integration.\n\nBuilding applications and conversational flows using Python, Node.js, and LangChain.\n\nIntegration with Large Language Models (LLMs) via Amazon Bedrock.\n\nPrompt engineering and dynamic flows for interacting with AI models.\n\nServerless automation development using AWS Lambda and API Gateway.\n\nUsing Amazon S3 for file and data storage and management.\n\nProvisioning and managing EC2 instances with containerized Docker environments.\n\nMonitoring, log management, and observability with Amazon CloudWatch.\n\nCollaborative work in agile teams participating in Scrum and Kanban ceremonies and continuous delivery.',
     },
     education: {
       bachelorsTitle: "Bachelor's in Information Systems",
-      bachelorsOrg: 'Uninassau Juazeiro do Norte (2023 - 2026)',
+      bachelorsOrg: 'UNINASSAU – Faculdade Maurício de Nassau (2023 - 2026)',
       technicalTitle: 'Technical Degree in Information Technology',
       technicalOrg: 'EEEP Antonia Nedina Onofre de Paiva (2020 - 2022)',
     },
@@ -109,25 +112,28 @@ const dictionaries: Record<Locale, Dictionary> = {
       github: 'Github',
       figma: 'Figma',
       download: 'Download',
+      appStore: 'App Store',
+      playStore: 'Google Play',
+      androidTesters: 'Android Beta',
     },
   },
   'pt-BR': {
     home: {
-      role: 'Desenvolvedor',
+      role: 'Engenheiro de Software',
       summary: 'Resumo',
-      skills: 'Habilidades',
+      skills: 'Competências Técnicas',
       certifications: 'Certificações',
-      education: 'Formação',
+      education: 'Educação',
       experience: 'Experiência',
-      techStack: 'Stack',
+      techStack: 'Tech Stack',
       projects: 'Projetos',
       blog: 'Blog',
     },
     summary: {
-      text: 'Desenvolvedor Full-Stack com foco em Front-End, +2 anos de experiência, entusiasta em soluções SaaS, Web modernas e escaláveis.',
+      text: 'Engenheiro de Software com experiência no desenvolvimento de aplicações web e mobile, atuando em todo o ciclo de desenvolvimento de produtos digitais. Experiência com React, Next.js, TypeScript, Swift, Kotlin e Node.js, além de arquitetura de soluções SaaS, integrações de pagamento, infraestrutura cloud e publicação de aplicações nas principais lojas. Especializado em AI-Assisted Development, orquestração de agentes e automação de workflows de engenharia de software.',
     },
     skills: {
-      text: 'Next.js | React.js | TypeScript | Node.js | AWS | Git | Scrum | Kanban | Docker | AI/ML | REST APIs | PostgreSQL | CI/CD | Grafana | Redux / Zustand | React Query / TanStack Query | Jest / Vitest | Python | Django | Express.js | NestJS | Go',
+      text: 'React | Next.js | TypeScript | JavaScript | Astro | Tailwind CSS | Swift | Kotlin | iOS e Android Nativo | StoreKit | Google Play Billing | Node.js | Python | Django | Go | REST APIs | PostgreSQL | Prisma | AI-Assisted Development | LLMs | LangChain | Amazon Bedrock | Engenharia de Prompts | Agentes de IA | Multiagentes | MCPs | Skills | OpenBot | AWS | Docker | CI/CD | Git | AWS Lambda | API Gateway | Amazon S3 | EC2 | Vitest | Grafana | Prometheus | PostHog | Clean Architecture | DDD | Microserviços | Design Patterns | SOLID | Scrum | Kanban',
     },
     certifications: {
       awsTitle: 'AWS Certified Cloud Practitioner',
@@ -142,17 +148,17 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     experience: {
       now: 'Atual',
-      sintesyTitle: 'Desenvolvedor Front-End - Sintesy',
+      sintesyTitle: 'Desenvolvedor Full-Stack - Sintesy',
       sintesyDescription:
-        'Uso avançado de agentes de AI (Windsurf, Cursor).\n\nTécnicas avançadas de prompt engineering, geração intensiva de código com AI.\n\nOrquestração de agentes e multiagentes, Roles, Skills, Plan Mode, MCP.\n\nCriação de landing pages otimizadas com Astro e React.\n\nCriação de blog usando Astro para indexar mais páginas.\n\nInternacionalização da landing page com i18n, suportando vários idiomas.\n\nDesenvolvimento completo da plataforma utlizando Next.js 16 (App Router), TanStack Query, Nuqs, React, Tailwind CSS, Context API, Zod e React Hook Form.\n\nUso das mais atualizadas formas de renderização no frontend: SSG, SSR.\n\nImplementação de checkout transparente com Stripe.\n\nIntegração backend + frontend de APIs, como: conversões do Meta Ads.\n\nDesenho de telas no Figma seguindo heurísticas de usabilidade e Design System.\n\nImplementação de pipelines de CI/CD, e deploy na AWS.\n\nImplementação de observabilidade frontend com Grafana e Prometheus.',
-      compassTitle: 'Estágio AI & ML with AWS – Compass UOL',
+        'Desenvolvimento e evolução de aplicações SaaS para web e dispositivos móveis.\n\nModelagem e implementação de arquiteturas escaláveis aplicando princípios de Clean Architecture e Domain-Driven Design (DDD).\n\nDesenvolvimento de aplicações iOS nativas utilizando Swift.\n\nDesenvolvimento de aplicações Android nativas utilizando Kotlin.\n\nDesenvolvimento de aplicações mobile com integração a serviços backend e APIs REST.\n\nImplementação de sistemas de pagamentos e assinaturas recorrentes utilizando Stripe, Apple StoreKit e Google Play Billing.\n\nPublicação e gerenciamento de aplicações na App Store e Google Play, utilizando App Store Connect e Google Play Console.\n\nDesenvolvimento de interfaces web com Next.js, React, TypeScript e Tailwind CSS.\n\nDesenvolvimento de landing pages e plataformas de conteúdo com Astro, com foco em performance e SEO.\n\nImplementação de estratégias de renderização SSR e SSG.\n\nOrquestração de agentes de IA e bots utilizando OpenBot, MCPs, Skills e Rules.\n\nAplicação de AI-Assisted Development em diferentes etapas do ciclo de desenvolvimento, incluindo implementação, testes e manutenção.\n\nIntegração de analytics de produto com PostHog, monitoramento e observabilidade com Grafana e Prometheus.\n\nImplementação de pipelines CI/CD e deploy em infraestrutura AWS.',
+      compassTitle: 'Estagiário em Inteligência Artificial e Machine Learning - Compass UOL',
       compassDescription:
-        'Desenvolvimento de chatbots inteligentes de ponta a ponta, atuando no frontend e backend.\n\nUtilizando Python e Node.js, com bibliotecas como LangChain para criação de fluxos conversacionais.\n\nIntegração com modelos de linguagem do AWS Bedrock.\n\nOrquestração de prompts dinâmicos utilizando AWS Lambda e API Gateway.\n\nS3 para armazenamento.\n\nGerenciamento de EC2, configurando ambientes conteinerizados com Docker e Nodejs.\n\nImplementação e monitoramento e observabilidade em tempo real com CloudWatch Logs.\n\nParticipação de sprints ágeis com Scrum e Kanban, Daily Meetings, refinamentos e entregas.',
+        'Desenvolvimento de soluções de IA generativa, incluindo chatbots inteligentes com integração entre frontend e backend.\n\nConstrução de aplicações e fluxos conversacionais utilizando Python, Node.js e LangChain.\n\nIntegração com modelos de linguagem (LLMs) por meio do Amazon Bedrock.\n\nEngenharia de prompts e construção de fluxos dinâmicos para interação com modelos de IA.\n\nDesenvolvimento de automações serverless utilizando AWS Lambda e API Gateway.\n\nUtilização do Amazon S3 para armazenamento e gerenciamento de arquivos e dados.\n\nProvisionamento e gerenciamento de instâncias EC2, com configuração de ambientes conteinerizados utilizando Docker.\n\nImplementação de monitoramento, gerenciamento de logs e observabilidade com Amazon CloudWatch.\n\nDesenvolvimento colaborativo em equipes ágeis, com participação em cerimônias Scrum, Kanban e entregas contínuas.',
     },
     education: {
       bachelorsTitle: 'Bacharelado em Sistemas de Informação',
-      bachelorsOrg: 'Uninassau Juazeiro do Norte (2023 - 2026)',
-      technicalTitle: 'Curso Técnico em Informática',
+      bachelorsOrg: 'UNINASSAU – Faculdade Maurício de Nassau (2023 - 2026)',
+      technicalTitle: 'Técnico em Informática',
       technicalOrg: 'EEEP Antonia Nedina Onofre de Paiva (2020 - 2022)',
     },
     blog: {
@@ -164,6 +170,9 @@ const dictionaries: Record<Locale, Dictionary> = {
       github: 'Github',
       figma: 'Figma',
       download: 'Download',
+      appStore: 'App Store',
+      playStore: 'Google Play',
+      androidTesters: 'Testar no Android',
     },
   },
 }

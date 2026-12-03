@@ -1,6 +1,6 @@
 'use client'
 
-import { IconLanguage } from '@tabler/icons-react'
+import { IconLanguage } from '@/components/ui/material-icons'
 import ReactCountryFlag from 'react-country-flag'
 import { useI18n } from './language-provider'
 
