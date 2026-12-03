@@ -1,4 +1,4 @@
-import { IconLoader2 } from "@tabler/icons-react"
+import { IconLoader2 } from "@/components/ui/material-icons"
 
 import { cn } from "@/lib/utils"
 

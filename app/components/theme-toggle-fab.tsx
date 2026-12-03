@@ -1,6 +1,6 @@
 'use client'
 
-import { IconMoon, IconSun } from '@tabler/icons-react'
+import { IconMoon, IconSun } from '@/components/ui/material-icons'
 import { useEffect, useState } from 'react'
 
 type ViewTransitionDocument = Document & {

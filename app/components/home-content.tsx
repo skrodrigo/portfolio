@@ -20,10 +20,10 @@ import {
   IconMapPin,
   IconPhone,
   IconWorld,
-} from '@tabler/icons-react'
+} from '@/components/ui/material-icons'
 import { motion } from 'motion/react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getProjects } from '../data/projects'
 import { techs } from '../data/tech'
 import { useI18n } from './language-provider'
@@ -118,6 +118,57 @@ function ProfileDetail({
   )
 }
 
+function ProjectsRail({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const drag = useRef({ down: false, startX: 0, startLeft: 0, moved: false })
+
+  const step = (dir: number) =>
+    ref.current?.scrollBy({ left: dir * 380, behavior: 'smooth' })
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div
+        ref={ref}
+        onMouseDown={e => {
+          const el = ref.current
+          if (!el) return
+          drag.current = { down: true, startX: e.pageX, startLeft: el.scrollLeft, moved: false }
+        }}
+        onMouseMove={e => {
+          const el = ref.current
+          if (!drag.current.down || !el) return
+          const dx = e.pageX - drag.current.startX
+          if (Math.abs(dx) > 4) drag.current.moved = true
+          el.scrollLeft = drag.current.startLeft - dx
+        }}
+        onMouseUp={() => (drag.current.down = false)}
+        onMouseLeave={() => (drag.current.down = false)}
+        className="flex flex-col gap-4 md:flex-row md:overflow-x-auto md:pb-3 md:cursor-grab md:select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </div>
+      <div className="hidden justify-end gap-2 md:flex">
+        <button
+          type="button"
+          aria-label="Anterior"
+          onClick={() => step(-1)}
+          className="border border-border px-3 py-1 text-lg hover:bg-muted"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          aria-label="Próximo"
+          onClick={() => step(1)}
+          className="border border-border px-3 py-1 text-lg hover:bg-muted"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function HomeContent({
   contributions,
 }: {
@@ -127,15 +178,15 @@ export default function HomeContent({
   const projects = getProjects(locale)
   const profileRoles = locale === 'pt-BR'
     ? [
-      'Designer de UI',
-      'Desenvolvedor de Software',
-      'Criando com código',
+      'Engenheiro de Software',
+      'Web & Mobile (iOS / Android)',
+      'AI-Assisted Development',
       'Pequenos detalhes importam',
     ]
     : [
-      'UI Designer',
-      'Software Developer',
-      'Creating with code',
+      'Software Engineer',
+      'Web & Mobile (iOS / Android)',
+      'AI-Assisted Development',
       'Small details matter',
     ]
   const toMarkdownList = (description: string) =>
@@ -155,7 +206,7 @@ export default function HomeContent({
           title: t.experience.sintesyTitle.replace(/\s[-–]\sSintesy$/, ''),
           employmentPeriod: { start: '12.2024' },
           description: toMarkdownList(t.experience.sintesyDescription),
-          skills: ['Next.js', 'React', 'TypeScript', 'Astro', 'AWS', 'AI Agents'],
+          skills: ['Next.js', 'React', 'TypeScript', 'Swift', 'Kotlin', 'Astro', 'AWS', 'AI Agents', 'Clean Architecture'],
           isExpanded: true,
         },
       ],
@@ -170,7 +221,7 @@ export default function HomeContent({
           title: t.experience.compassTitle.replace(/\s[-–]\sCompass UOL$/, ''),
           employmentPeriod: { start: '12.2024', end: '05.2025' },
           description: toMarkdownList(t.experience.compassDescription),
-          skills: ['Python', 'Node.js', 'AWS Bedrock', 'LangChain', 'Docker'],
+          skills: ['Python', 'Node.js', 'AWS Bedrock', 'LangChain', 'AWS Lambda', 'Docker'],
         },
       ],
     },
@@ -389,18 +440,19 @@ export default function HomeContent({
           >
             <SectionTitle>{t.home.projects}</SectionTitle>
             <div className="p-3 md:p-4">
-              <div className="flex flex-col gap-4 justify-start">
+              <ProjectsRail>
                 {projects.map((project, index) => (
                   <motion.div
                     key={project.title}
                     initial={false}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.1 * index }}
+                    className="md:w-[360px] md:shrink-0"
                   >
                     <ProjectCard project={project} />
                   </motion.div>
                 ))}
-              </div>
+              </ProjectsRail>
             </div>
           </motion.section>
           <motion.section
